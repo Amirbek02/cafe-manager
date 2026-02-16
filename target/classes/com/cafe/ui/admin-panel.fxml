@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.controller.AdminPanelController" stylesheets="@/com/cafe/ui/app.css">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12" styleClass="header-bar" style="-fx-padding: 12 20;">
+         <Label text="Управление блюдами" styleClass="header-title"/>
+         <Region HBox.hgrow="ALWAYS"/>
+         <Button fx:id="dashboardButton" text="Дашборд" onAction="#handleDashboard" styleClass="btn-secondary"/>
+         <Button fx:id="backButton" text="В меню" onAction="#handleBack" styleClass="btn-secondary"/>
+      </HBox>
+   </top>
+   <center>
+      <VBox spacing="16" style="-fx-background-color: #f8f9fa; -fx-padding: 20;">
+         <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 0 0 8 0;">
+            <Label text="Поиск:" style="-fx-text-fill: #333;"/>
+            <TextField fx:id="adminSearchField" promptText="Название блюда..." prefWidth="200" onKeyReleased="#onAdminSearch"/>
+            <Label text="Сортировка:" style="-fx-text-fill: #333;"/>
+            <ComboBox fx:id="adminSortCombo" prefWidth="200" onAction="#onAdminSearch"/>
+            <Button fx:id="addButton" onAction="#handleAdd" styleClass="btn-primary" text="Добавить блюдо"/>
+            <Button fx:id="editButton" onAction="#handleEdit" styleClass="btn-secondary" text="Изменить"/>
+            <Button fx:id="deleteButton" onAction="#handleDelete" styleClass="btn-danger" text="Удалить"/>
+         </HBox>
+         <TableView fx:id="foodTable" prefHeight="360" styleClass="data-table">
+            <columns>
+               <TableColumn fx:id="idColumn" prefWidth="50" text="ID"/>
+               <TableColumn fx:id="nameColumn" prefWidth="220" text="Название"/>
+               <TableColumn fx:id="categoryColumn" prefWidth="140" text="Категория"/>
+               <TableColumn fx:id="priceColumn" prefWidth="100" text="Цена"/>
+            </columns>
+         </TableView>
+         <VBox fx:id="formContainer" styleClass="card" spacing="12" style="-fx-padding: 20;" visible="false" managed="false">
+            <Label text="Данные блюда" styleClass="card-title"/>
+            <TextField fx:id="nameField" promptText="Название блюда"/>
+            <TextArea fx:id="descriptionField" promptText="Описание" prefRowCount="3" wrapText="true"/>
+            <TextField fx:id="priceField" promptText="Цена"/>
+            <TextField fx:id="categoryField" promptText="Категория"/>
+            <TextField fx:id="imageUrlField" promptText="Ссылка на изображение"/>
+            <HBox spacing="10">
+               <Button fx:id="saveButton" onAction="#handleSave" styleClass="btn-primary" text="Сохранить"/>
+               <Button fx:id="cancelButton" onAction="#handleCancel" styleClass="btn-secondary" text="Отмена"/>
+            </HBox>
+         </VBox>
+      </VBox>
+   </center>
+</BorderPane>

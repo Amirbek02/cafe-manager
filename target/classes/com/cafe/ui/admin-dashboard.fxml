@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.controller.AdminDashboardController" stylesheets="@/com/cafe/ui/app.css">
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="header-bar" style="-fx-padding: 12 20;">
+            <Label text="Панель администратора" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="foodsButton" text="Управление блюдами" onAction="#handleFoods" styleClass="btn-primary"/>
+            <Button fx:id="backButton" text="В меню" onAction="#handleBack" styleClass="btn-secondary"/>
+        </HBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background: #f8f9fa;">
+            <VBox spacing="20" style="-fx-padding: 20;">
+                <Label text="Обзор" styleClass="section-title"/>
+                <GridPane hgap="16" vgap="16">
+                    <VBox styleClass="stat-card" style="-fx-padding: 20;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Пользователей" styleClass="stat-label"/>
+                        <Label fx:id="totalUsersLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card" style="-fx-padding: 20;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Блюд" styleClass="stat-label"/>
+                        <Label fx:id="totalFoodsLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card" style="-fx-padding: 20;" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <Label text="Оценок" styleClass="stat-label"/>
+                        <Label fx:id="totalRatingsLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card" style="-fx-padding: 20;" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                        <Label text="Средний рейтинг" styleClass="stat-label"/>
+                        <Label fx:id="avgRatingLabel" text="—" styleClass="stat-value"/>
+                    </VBox>
+                </GridPane>
+                <HBox spacing="20">
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <Label text="Распределение оценок" styleClass="section-title"/>
+                        <PieChart fx:id="ratingDistributionChart" legendSide="RIGHT" maxWidth="400" maxHeight="250"/>
+                    </VBox>
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <Label text="Оценки по блюдам (топ-10)" styleClass="section-title"/>
+                        <BarChart fx:id="ratingsPerFoodChart" legendVisible="false" maxWidth="450" maxHeight="250">
+                            <xAxis>
+                                <CategoryAxis side="BOTTOM"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis side="LEFT"/>
+                            </yAxis>
+                        </BarChart>
+                    </VBox>
+                </HBox>
+                <Label text="Последние оценки" styleClass="section-title"/>
+                <TableView fx:id="recentRatingsTable" maxHeight="220" styleClass="data-table"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="24" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.controller.LoginController" stylesheets="@/com/cafe/ui/app.css">
+   <padding><Insets bottom="40" left="40" right="40" top="40"/></padding>
+   <children>
+      <Label text="Меню кафе" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1a472a;"/>
+      <Label text="Вход в аккаунт" style="-fx-font-size: 16px; -fx-text-fill: #666;"/>
+      <VBox spacing="14" alignment="CENTER" prefWidth="360">
+         <TextField fx:id="emailField" promptText="Email" prefWidth="360"/>
+         <PasswordField fx:id="passwordField" promptText="Пароль" prefWidth="360"/>
+         <Button fx:id="loginButton" onAction="#handleLogin" prefWidth="360" styleClass="btn-primary" text="Войти"/>
+         <Separator prefWidth="360"/>
+         <Button fx:id="registerButton" onAction="#handleRegister" prefWidth="360" styleClass="btn-secondary" text="Регистрация"/>
+      </VBox>
+   </children>
+   <style>-fx-background-color: #f8f9fa;</style>
+</VBox>

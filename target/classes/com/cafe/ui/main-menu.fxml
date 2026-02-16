@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.controller.MainMenuController" stylesheets="@/com/cafe/ui/app.css">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="header-bar" style="-fx-padding: 12 20;">
+            <Label fx:id="welcomeLabel" text="Добро пожаловать!" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="profileButton" text="Профиль" onAction="#handleProfile" styleClass="btn-secondary"/>
+            <Button fx:id="adminPanelButton" text="Панель админа" onAction="#handleAdminPanel" styleClass="btn-primary" visible="false"/>
+            <Button fx:id="logoutButton" text="Выйти" onAction="#handleLogout" styleClass="btn-danger"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="0">
+            <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 12 20; -fx-background-color: #e8f5e9;">
+                <Label text="Поиск:" style="-fx-text-fill: #333;"/>
+                <TextField fx:id="searchField" promptText="Название блюда..." prefWidth="220" onKeyReleased="#onSearchOrFilter"/>
+                <Label text="Категория:" style="-fx-text-fill: #333;"/>
+                <ComboBox fx:id="categoryCombo" prefWidth="180" onAction="#onSearchOrFilter"/>
+                <Label text="Сортировка:" style="-fx-text-fill: #333;"/>
+                <ComboBox fx:id="sortCombo" prefWidth="180" onAction="#onSearchOrFilter"/>
+                <Button fx:id="clearFilterButton" text="Сбросить" onAction="#onClearFilter" styleClass="btn-secondary"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" style="-fx-background: #f8f9fa;">
+                <VBox fx:id="foodContainer" spacing="16" style="-fx-padding: 20;">
+                    <padding><Insets bottom="20" left="20" right="20" top="20"/></padding>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>
